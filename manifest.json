@@ -1,0 +1,15 @@
+{
+  "name": "ប្រព័ន្ធគ្រប់គ្រងហិរញ្ញវត្ថុ BTEC",
+  "short_name": "BTEC Finance",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e2b3c",
+  "theme_color": "#1e2b3c",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
