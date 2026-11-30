@@ -17,4 +17,22 @@
 </head>
 <body>
   <iframe src="https://script.google.com/macros/s/AKfycbzdET0pJWaFi_mxZGe4_J8L-dSsp_EeNxKaz3RpFTXLT48kq27bH7qdRJX3OnzFRSC_yA/exec" allow="camera; microphone; clipboard-read; clipboard-write"></iframe>
+    <script>  
+    window.addEventListener('message', function(e) {
+        if (!e.data || !e.data.type) return;
+  
+        if (e.data.type === 'BTEC_SAVE_USER') {
+          try { localStorage.setItem('btec_saved_user', e.data.user); } catch (err) {}
+        } else if (e.data.type === 'BTEC_CLEAR_USER') {
+          try { localStorage.removeItem('btec_saved_user'); } catch (err) {}
+        } else if (e.data.type === 'BTEC_GET_USER') {
+          var saved = null;
+          try { saved = localStorage.getItem('btec_saved_user'); } catch (err) {}
+          if (saved && e.source) {
+            e.source.postMessage({ type: 'BTEC_RESTORE_USER', user: saved }, '*');
+          }
+        }
+      });
+    </script>
+  </body>
 </html>
